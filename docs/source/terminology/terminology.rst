@@ -343,8 +343,9 @@ Priority
 ---------
 The priority of a task or job determines which task or job has precedence over other competing tasks or jobs in the same
 global share. Their priorities are relevant in each global share: i.e. high-priority tasks in a global share
-don't interfere with low-priority tasks in another global share. Generally jobs inherit the priority of its task,
-but scout jobs have higher priorities to collect various metrics as soon as possible.
+don't interfere with low-priority tasks in another global share. Production jobs generally inherit the priority of
+their task, but scout jobs have higher priorities to collect various metrics as soon as possible. Analysis jobs mostly
+get a priority calculated per user instead, see :doc:`Analysis Job Priorities </advanced/analysis_priority>`.
 
 ------
 
