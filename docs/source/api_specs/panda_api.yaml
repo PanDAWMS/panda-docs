@@ -61,7 +61,13 @@ paths:
               properties:
                 log_filename:
                   type: string
-                  description: 'filename (not full path) of the log file under panda_config.logdir.
+                  description: 'filename (not full path) of the log file under panda_config.logdir:
+                    a log of the services,
+
+                    panda-*.log, or the standard output or error of their processes,
+                    panda_<service>_stdout.log or
+
+                    panda_<service>_stderr.log, or a file rotated from one, e.g. panda-*.log-YYYYMMDD.gz.
                     A .gz is refused
 
                     while the file it is compressed from is still there, as logrotate
@@ -258,12 +264,16 @@ paths:
     post:
       summary: Submit a log list request
       description: 'Submit a request to list the log files under panda_config.logdir
-        on the target service or machine: every file whose
+        on the target service or machine: every log of the
 
-        name starts with "panda-", the rotated ones too, so that a caller can choose
-        the files to grep by their names and
+        services, whose name starts with "panda-", and the standard output and error
+        of their processes,
 
-        times rather than guess how the logs are rotated.
+        panda_<service>_stdout.log and panda_<service>_stderr.log, the rotated ones
+        too, so that a caller can choose the
+
+        files to grep by their names and times rather than guess how the logs are
+        rotated.
 
 
         The result of each machine in /v1/async_process/get_result is a JSON list
@@ -305,9 +315,12 @@ paths:
                     in panda-a.log-20261012.gz but not
 
                     panda-ab.log (1..100 names, each 1..255 characters starting with
-                    "panda-" and without "/"). A name with
+                    "panda-", panda_<service>_stdout.log or
 
-                    no file is left out of the list. Defaults to every file'
+                    panda_<service>_stderr.log, and without "/"). A name with no file
+                    is left out of the list. Defaults to
+
+                    every file'
                   items:
                     type: string
               required:
