@@ -9192,8 +9192,22 @@ paths:
   /v1/task/change_priority:
     post:
       summary: Change priority
-      description: Change the priority of a given task. Requires a secure connection
-        and production role.
+      description: 'Change the priority of a given task. Requires a secure connection,
+        and either production role or being the owner of the task.
+
+
+        With production role, any task can be given any priority, and the queued jobs
+        of the task get the same priority.
+
+
+        Without production role, users can change only their own analysis tasks, to
+        a priority between 900 and 1100, the range
+
+        allowed at submission. Only the task priority changes: the queued jobs keep
+        the priority calculated for their user, so
+
+        the task priority orders the jobs generated from now on among the user''s
+        tasks, as at submission.'
       tags:
       - task
       requestBody:
