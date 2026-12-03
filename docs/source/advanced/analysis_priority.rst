@@ -15,6 +15,7 @@ Task priority
 ---------------
 An analysis task has priority 1000 by default. Users can set a value between 900 and 1100 with the ``--priority``
 option of prun and pathena. A value outside that range is reset to 1000 without an error.
+The priority can be changed later within the same range, see `Changing the priority of a running task`_.
 Tasks of super users, and of super groups when submitted for the group, get at least 1500.
 
 The task priority is used for
@@ -96,6 +97,18 @@ grows with how far the user is below the average.
 
 Changing the priority of a running task
 -----------------------------------------
-The ``/task/change_priority`` API needs a production role. It sets the priority of the task and
-also sets that value on every queued job of the task, replacing the per-user priorities calculated above.
-Jobs generated afterwards get their priority from the formula again.
+The ``/task/change_priority`` API changes the priority of a task. What it does depends on who calls it.
+
+* **Task owners without production role** can change their own analysis tasks, to a priority between
+  900 and 1100, the range allowed at submission. Values outside the range and tasks that are not analysis
+  tasks are refused with an error. Only the task priority changes: the queued jobs keep the per-user
+  priorities calculated above, and the new task priority orders the jobs generated from then on,
+  as at submission. pbook provides it as ``set_priority``:
+
+  .. code-block:: text
+
+    $ pbook set_priority 123456789 1100
+
+* **Production role** can change any task to any priority. The value is also set on every queued job of
+  the task, replacing the per-user priorities calculated above. Jobs generated afterwards get their
+  priority from the formula again.
