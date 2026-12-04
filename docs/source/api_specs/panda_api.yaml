@@ -9207,7 +9207,16 @@ paths:
         the priority calculated for their user, so
 
         the task priority orders the jobs generated from now on among the user''s
-        tasks, as at submission.'
+        tasks, as at submission.
+
+
+        With production role and as_analysis_user, the rules for users without production
+        role apply, for services such as
+
+        ProdSys that change the priority on behalf of a user with a production role
+        account. The ownership of the task is
+
+        then not checked: the service does it for its users.'
       tags:
       - task
       requestBody:
@@ -9223,6 +9232,10 @@ paths:
                 priority:
                   type: integer
                   description: new priority for the task
+                as_analysis_user:
+                  type: boolean
+                  description: with production role, apply the rules for users without
+                    production role. Defaults to False.
               required:
               - task_id
               - priority
