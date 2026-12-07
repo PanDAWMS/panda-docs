@@ -366,30 +366,12 @@ a web service but the size of the sandbox file is limited to 50MB.
 
 How job priorities are calculated?
 -------------------------------------
-Job priorities are calculated for each user by using the following formula.
-When a user submits a task composed of M jobs,
-
-.. math::
-
-  Priority(n) = 1000 - \frac{T+n}{5}
-
-where Priority(n) is the priority of n-th job (0≤n<M), and the total number of the user's active jobs
-in the whole system.
-
-For example, if a fresh user submits a task composed of 100 jobs, the first 5 jobs have priority=1000
-while the last 5 jobs have priority=981. The idea of this gradual decrease is to prevent huge tasks
-from occupying the whole CPU slots. When another fresh user submits a job with 10 jobs, these jobs
-have priority=1000,999 so that they will be executed as soon as CPU becomes available even if other users
-have already queued many jobs. Priorities for waiting jobs in the queue are recalculated every 20 minutes.
-Even if some jobs have very low priorities at the submission time their priorities are increased periodically
-so that they are executed before they expire.
-
-If the user submits jobs with the ``--voms`` and ``--official`` options to produce group datasets, those jobs
-are regarded as group jobs. Priorities are calculated per group separately from the user who submitted, so group
-jobs don't reduce priorities of normal jobs which are submitted by the same user without those options.
-
-There are a few kinds of jobs which have higher priorities, such as merge jobs (5000) and HummerCloud jobs (4000),
-since they have to be processed quickly.
+Job priorities are calculated for each user: every job you have in the system lowers the priority of
+your next jobs by 1/5, starting from 1000. A user with few jobs therefore gets ahead of a user who has
+already queued many, and priorities of waiting jobs are raised again while they wait.
+The ``--priority`` option (900 to 1100) only changes the order in which your own tasks get jobs generated,
+and the priority of their scout jobs. It doesn't raise the priority of the other jobs.
+See :doc:`Analysis Job Priorities </advanced/analysis_priority>` for the details.
 
 How can I send jobs to the site which holds the most number of input files?
 -----------------------------------------------------------------------------

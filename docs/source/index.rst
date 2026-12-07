@@ -41,6 +41,7 @@ computing middleware.
    advanced/sizing
    advanced/gshare
    advanced/scouts
+   advanced/analysis_priority
    advanced/messaging_mechanism
    advanced/cric
    advanced/iam
