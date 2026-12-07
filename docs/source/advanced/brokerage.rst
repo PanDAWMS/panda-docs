@@ -844,10 +844,6 @@ This is the ATLAS analysis job brokerage flow:
        * Skip queues if there are many jobs from the task closed or failed for the last :gdp:`TW_DONE_JOB_STAT` hours.
          (nFailed + nClosed) must be less than max(2 :raw-html:`&times;` nFinished, :gdp:`MIN_BAD_JOBS_TO_SKIP_PQ`).
 
-       * Skip queues if defined+activated+assigned+starting > max(20, 2 :raw-html:`&times;` running),
-         where the numbers of jobs are counted per gshare and resource_type of the task.
-         This check is skipped when queues are pre-assigned.
-
        * Skip overloaded queues. This check is skipped for merge jobs.
          nQueue (defined+activated+assigned+starting) and nRunning are the numbers of jobs at the queue
          in the gshare of the task, and grandRatio is the total nQueue/nRunning of the gshare over all queues.
