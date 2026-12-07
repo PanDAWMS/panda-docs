@@ -8109,9 +8109,14 @@ paths:
                       or meaningless if the request was successful.
                   data:
                     type: integer
-                    description: '0 when the share was reassigned, -1 on a database
-                      error. On failure: null when task_id_list is not a list or share
-                      is not a string.'
+                    description: '0 when no error occurred, 1 when the share is not
+                      a leaf share, -1 on a database error. On failure: null when
+                      task_id_list is not a list or share is not a string. Tasks are
+                      reassigned even when a JEDI agent has them locked. A success
+                      can still leave tasks unchanged: task IDs that do not exist
+                      are skipped, and the message then lists them, e.g. "skipped
+                      tasks that do not exist: 123,456". The message is null when
+                      every task was reassigned.'
                 required:
                 - success
                 - message
@@ -9503,10 +9508,15 @@ paths:
       - name: since
         in: query
         required: false
-        description: 'time in the format ``%Y-%m-%d %H:%M:%S``. When omitted, the
+        description: 'UTC date and time, as ``YYYY-MM-DD HH:MM:SS`` (e.g.
 
-          time-window cap is removed and matching tasks are returned regardless of
-          age.'
+          ``2026-12-01 08:30:00``) or a date alone as ``YYYY-MM-DD`` (e.g. ``2026-12-01``,
+
+          read as midnight). Not a number of days. Any other value is rejected. When
+          omitted,
+
+          the time-window cap is removed and matching tasks are returned regardless
+          of age.'
         schema:
           type: string
       - name: filters
