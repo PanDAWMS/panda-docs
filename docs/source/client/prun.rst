@@ -365,7 +365,7 @@ when jobs get started, while `%IN` is replaced with files in ``--inDS``.
 
 Note that when dataset containers are used for secondaryDSs like `StreamName:nFilesPerJob:ContainerName` they
 are expanded to constituent datasets and each job takes `nFilesPerJob` files from each constituent dataset.
-This means that if a dataset container has `M` constituent datasets a single job cound take `M` x `nFilesPerJob`
+This means that if a dataset container has `M` constituent datasets a single job could take `M` x `nFilesPerJob`
 files from the dataset
 container. There are ``--notExpandInDS`` and ``--notExpandSecDS`` options so that jobs don't expand dataset containers,
 use files across dataset boundaries in dataset containers, and take only `nFilesPerJob` files from each

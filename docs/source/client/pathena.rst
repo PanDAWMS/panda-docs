@@ -303,7 +303,7 @@ where each line contains a run number and an event number. Then, e.g.,
   pathena AnalysisSkeleton_topOptions.py --eventPickEvtList rrr.txt --eventPickDataType AOD \
      --eventPickStreamName physics_CosmicCaloEM --outDS user...
 
-where events in the input file are internally converted to AOD (specifid by ``--eventPickDataType``) with
+where events in the input file are internally converted to AOD (specified by ``--eventPickDataType``) with
 the physics_CosmicCaloEM stream (specified by ``--eventPickStreamName``).
 Your jobO is dynamically configured to use event selection, so you don't need to change your jobO.
 In principle, you can run any arbitrary jobO.

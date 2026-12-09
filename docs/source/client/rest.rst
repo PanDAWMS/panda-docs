@@ -308,7 +308,7 @@ System API
             status code
                   0: communication succeeded to the panda server
                   255: communication failure
-            return: a tupple of return code and message, or error message if failed
+            return: a tuple of return code and message, or error message if failed
                   0: request is registered
                   1: server error
                   2: task not found
@@ -341,7 +341,7 @@ System API
             status code
                   0: communication succeeded to the panda server
                   255: communication failure
-            return: a tupple of return code and message, or error message if failed
+            return: a tuple of return code and message, or error message if failed
                   0: unknown task
                   1: succeeded
                   None: database error
@@ -380,7 +380,7 @@ tes, eventPickWithGUID, ei_api, verbose=False)
             status code
                   0: communication succeeded to the panda server
                   255: communication failure
-            return: a tupple of return code and message, or error message if failed
+            return: a tuple of return code and message, or error message if failed
                   0: request is registered
                   1: server error
                   2: task not found

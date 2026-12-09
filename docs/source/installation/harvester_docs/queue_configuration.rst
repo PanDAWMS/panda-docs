@@ -259,7 +259,7 @@ Acronyms of sources
 
 * **LT**: Local template, written in local queueconfig file (panda_queueconfig.json)
 * **RT**: Remote template, on http source fetched by cacher (e.g. on GitHub)
-* **FT**: Final template derived from RT and LT; the very template object that can really be inheritted by queues
+* **FT**: Final template derived from RT and LT; the very template object that can really be inherited by queues
 * **LQ**: Local queue configuration, written in local queueconfig file (panda_queueconfig.json)
 * **RQ**: Remote queue configuration, on http source fetched by cacher, static (e.g. on GitHub)
 * **DQ**: Dynamic queue configuration, configured with information from resolver (e.g. coming from CRIC)

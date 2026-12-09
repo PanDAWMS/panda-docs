@@ -593,7 +593,7 @@ Common section
 
 One can put attributes in common section, which will be passed to all plugins.
 
-Although curretly htcondor plugins do not really require common attributes so far, it is good to put general attributes (that may be used by multiple htcondor plugins in the future) in the common section.
+Although currently htcondor plugins do not really require common attributes so far, it is good to put general attributes (that may be used by multiple htcondor plugins in the future) in the common section.
 
 Examples of common section in of certain PQ in ATLAS\:
 
@@ -758,7 +758,7 @@ Configuration file for condorHostConfig
 
 The configuration file for ``condorHostConfig`` attribute is meant to describe all schedd instances the PQ can submit through with a given weight (proportion to the probability the schedd is selected to submit through). It is useful when there are multiple remote schedd instances.
 
-It shoul be written in JSON with the form:\
+It should be written in JSON with the form:\
 
 .. code-block:: text
 
