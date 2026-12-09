@@ -78,7 +78,7 @@ The ATLAS production task brokerage assigns each task to a nucleus as follows:
        value of 100 TB.
 
    * The storages associated to nuclei must be able to send input files to satellites and receive output files
-     from sattellites over WAN, i.e., their ``read_wan`` and ``write_wan`` must be ``ON``.
+     from satellites over WAN, i.e., their ``read_wan`` and ``write_wan`` must be ``ON``.
 
    * Nuclei must pass the data locality check with the following rules:
 
@@ -217,7 +217,7 @@ Here is the ATLAS production job brokerage flow:
 
        * Output endpoints must be locally writable over LAN (``write_lan`` = ``ON``).
 
-     * For sattelite queues in addition:
+     * For satellite queues in addition:
 
        * Input endpoints must be able to receive files over WAN (``write_wan`` = ``ON``).
 
@@ -704,7 +704,7 @@ Special Brokerage for ATLAS Full-chain
 There is a mechanism in the ATLAS production task and job brokerages to assign an entire workflow (full-chain)
 to a specific nucleus.
 The main idea is to avoid data transfers between the nucleus and satellites, and burst-process all data
-on the nucleus to deriver the final products quickly.
+on the nucleus to derive the final products quickly.
 The nuclei are defined as **bare** **nuclei** by adding
 :green:`bareNucleus=only` or :green:`bareNucleus=allow` in the ``catchall`` field in CRIC.
 The former accepts only full-chain workflows while the latter accepts normal workflows in addition to full-chain

@@ -161,7 +161,7 @@ Deployment with secrets
 
 * Deploy secrets. The secrets files can be kept in a private repository or use 'helm secrets' to encrypt them.
 Different experiments many have different solutions to keep the secrets. Here we separate the secrets part because
-we can keep them for long time after they are deployed. The updating frequence for secrets can be much less
+we can keep them for long time after they are deployed. The updating frequency for secrets can be much less
 than updating the instance.
 
 Deploy secrets:
@@ -285,7 +285,7 @@ CRIC-free deployment
 
 It is possible to deploy the PanDA system without CRIC. First, you need to prepare a couple of json files
 that define PanDA queues, sites, storages, etc, and place them under ./secrets/files/cric_jsons.
-It would be easiest to download json files from an exising CRIC instance and edit them. E.g.
+It would be easiest to download json files from an existing CRIC instance and edit them. E.g.
 
 .. prompt:: bash
 
@@ -331,7 +331,7 @@ The table below shows the list of json files. Files with \* are mandatory.
    * - ddm_blacklist.json
      - Blacklist of storages
    * - cm.json
-     - Cost metrix of data transfer among storages
+     - Cost matrix of data transfer among storages
 
 .. note::
 

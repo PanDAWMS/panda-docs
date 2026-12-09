@@ -151,7 +151,7 @@ Parameters of PanDA Daemon are descrribed in :doc:`/advanced/daemon`.
 panda_server-httpd.conf
 ===========================
 
-This configuration file set varous parameters of httpd.
+This configuration file set various parameters of httpd.
 
 .. prompt:: bash
 
@@ -203,7 +203,7 @@ when the service gets started. The default values of those variables are defined
      - The maximum number of httpd workers
      - 512
    * - PANDA_SERVER_CONF_NUM_WSGI
-     - The number of WSGI deamons
+     - The number of WSGI daemons
      - 12
 
 
